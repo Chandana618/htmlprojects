@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(143, 84, 143);
+            display:flex;
+           align-items:center;
+            justify-content:center;
+           height:100vh;
+           
+        }
+     .container{
+        
+        border:2px solid black;
+        padding:10px;
+        text-align:center;
+        background-color: rgb(255, 255, 255);
+       border-radius:10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+     }
+     input,button{
+        display:inline-block;
+        padding:10px;
+        margin:10px;    
+        border:2px solid black;
+        border-radius:5px;
+     }
+     .task{
+        
+        display:inline-block;
+        
+        padding:5px;
+        margin:5px;
+        border:2px solid black;
+        background-color: white;
+     }
+     .tasklist{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+     }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <input type="text" id="todo" placeholder="type..." required>
+    <button onclick="addi()">Add</button>
+    <div class="tasklist"></div>
+    </div>
+    <script>
+        function addi(){
+            let text=document.createElement("p");
+            if(document.getElementById("todo").value==""){
+                alert("Please enter a task");
+                return;
+            }
+            text.className="task";
+            text.innerHTML=document.getElementById("todo").value+
+            '<button class="del">🗑</button>';
+            text.querySelector(".del").onclick = function() {
+                this.parentElement.remove();
+            };
+            document.querySelector(".tasklist").appendChild(text);
+            document.getElementById("todo").value="";
+        }
+    </script>
+</body>
+</html>

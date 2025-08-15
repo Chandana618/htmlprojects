@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+         .container{
+            border:2px solid black;
+            padding :10px;
+            
+            
+         }
+         .box{
+            border:2px beige solid;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            
+         }
+    </style>
+    </head>
+    <body>
+        <div class="container"> 
+            <h1>Tip Calculator</h1>
+            <h3>Enter the bill amount and tip percentage to calculate the total.</h3>
+            <div class="box">
+            <label for="amount" >enter amount</label>
+            <input id="amount" type="number"/> 
+            <br>
+            <label for="tip">enter tip percentage</label>
+            <input type="number" id="tip" />
+            <br>
+            <button id="calculate">calculate</button>
+            <p id="result"> total amount is</p>
+            </div>
+        </div>
+        <script>
+            
+                
+                const calculate=document.getElementById("calculate");
+                const result=document.getElementById("result");
+                function calculatetotal(){
+                    const amount=document.getElementById("amount").value;
+                const tip=document.getElementById("tip").value;
+                    if(amount==""||tip==""){
+                        alert("enter both amount and percentage");
+                        return;
+                    }
+                    let total=amount*(1+tip/100);
+                     result.innerHTML="total amount is"+ total;
+                }
+                calculate.addEventListener("click",calculatetotal);
+              
+
+                
+        </script>
+        </body>
+        </html>
